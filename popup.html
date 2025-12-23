@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Studio Notifier</title>
+  <style>
+    :root {
+      --primary-color: #4C8BF5; /* Google Blueish */
+      --bg-color: #ffffff;
+      --text-color: #202124;
+      --secondary-text: #5f6368;
+      --border-color: #dadce0;
+      --hover-bg: #f1f3f4;
+      --success-color: #34a853;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-color: #202124;
+        --text-color: #e8eaed;
+        --secondary-text: #9aa0a6;
+        --border-color: #3c4043;
+        --hover-bg: #303134;
+      }
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 280px;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .container {
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-container {
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .title {
+      font-size: 18px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 100px;
+      background-color: var(--hover-bg);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--secondary-text);
+      border: 1px solid var(--border-color);
+      transition: all 0.2s ease;
+    }
+
+    .status-badge.active {
+      background-color: rgba(52, 168, 83, 0.1);
+      color: var(--success-color);
+      border-color: rgba(52, 168, 83, 0.2);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--secondary-text);
+      transition: background-color 0.2s;
+    }
+
+    .status-badge.active .dot {
+      background-color: var(--success-color);
+      box-shadow: 0 0 8px rgba(52, 168, 83, 0.4);
+    }
+
+    .actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      background-color: transparent;
+      color: var(--primary-color);
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      background-color: var(--hover-bg);
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: #fff;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: #3b78e7;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .stats {
+      font-size: 11px;
+      color: var(--secondary-text);
+      display: flex;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .separator {
+      height: 1px;
+      width: 100%;
+      background-color: var(--border-color);
+      margin: 4px 0;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <div class="header">
+      <div class="logo-container">
+        <img src="icons/logo.png" alt="AI Studio Logo" class="logo">
+      </div>
+      <div class="title">AI Studio Notifier</div>
+      
+      <div class="status-badge" id="statusBadge">
+        <div class="dot" id="statusDot"></div>
+        <span id="statusText">等待连接...</span>
+      </div>
+    </div>
+
+    <div class="stats">
+      <span id="permissionStatus">通知权限: 检查中</span>
+      <span>•</span>
+      <span>已提醒: <span id="notificationCount">0</span></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="openAIStudio">
+        打开 AI Studio
+      </button>
+      <button class="btn" id="testNotification">
+        🔊 测试通知音
+      </button>
+    </div>
+
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
